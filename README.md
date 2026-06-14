@@ -170,26 +170,6 @@ Contributions are welcome! Here's how you can help:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
-
-This project is open source and available under the MIT License - see the LICENSE file for details.
-
-## 🐛 Known Issues & Future Enhancements
-
-- [ ] User authentication & dashboard
-- [ ] Analytics tracking
-- [ ] Custom domain support
-- [ ] Social media preview cards
-- [ ] Link click tracking
-- [ ] Custom themes/templates
-- [ ] Bulk link import
-- [ ] QR code generation
-
-## 💬 Support
-
-For issues, questions, or suggestions, please:
-- Open a [GitHub Issue](https://github.com/yourusername/linkree/issues)
-- Reach out via email or social media
 
 ## 🙏 Acknowledgments
 
@@ -200,4 +180,4 @@ For issues, questions, or suggestions, please:
 
 ---
 
-**Made with ❤️ by [Your Name]**
+**Made with ❤️ by Lakshay Tyagi**
