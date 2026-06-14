@@ -1,13 +1,16 @@
 "use client"
 import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const Generate = () => {
+  const router = useRouter()
   const [links, setLinks] = useState([{link: "", linktext: ""}])
   const [handle, sethandle] = useState("")
   const [pic, setpic] = useState("")
   const [desc, setdesc] = useState("")
+  const [loading, setLoading] = useState(false)
 
   const handleChange = (index, link, linktext) => { 
     setLinks((initialLinks)=>{
@@ -46,18 +49,19 @@ const Generate = () => {
       redirect: "follow"
     };
 
+    setLoading(true)
    const r = await fetch("http://localhost:3000/api/generate", requestOptions)
    console.log(r)
    const result = await r.json()
    if(result.success){ 
      toast.success(result.message)
-     setLinks([{link: "", linktext: ""}])
-     setpic("")
-     sethandle("")
-     setdesc("")
+     setTimeout(() => {
+       router.push(`/${handle}`)
+     }, 1500)
     }
     else{
       toast.error(result.message)
+      setLoading(false)
     }
   }
 
@@ -173,11 +177,11 @@ const Generate = () => {
                     />
                   </div>
                   <button 
-                    disabled={pic == "" || handle=="" || links[0].linktext == ""} 
+                    disabled={pic == "" || handle=="" || links[0].linktext == "" || loading} 
                     onClick={()=>{submitLinks()}} 
                     className='w-full disabled:bg-gray-300 disabled:cursor-not-allowed py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold rounded-2xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl'
                   >
-                    Create your BitTree 🚀
+                    {loading ? 'Creating your BitTree...' : 'Create your BitTree 🚀'}
                   </button>
                 </div>
               </div>
